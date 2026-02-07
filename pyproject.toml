@@ -1,0 +1,20 @@
+[project]
+name = "my-mcp"
+version = "0.1.0"
+description = "A FastMCP-based Model Context Protocol server with hello world examples"
+readme = "README.md"
+authors = [
+    { name = "Meri Mattila", email = "meri-mattila@outlook.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp==2.14.3",
+    "packaging>=26.0",
+]
+
+[project.scripts]
+my-mcp = "my_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
