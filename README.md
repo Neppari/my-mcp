@@ -1,25 +1,46 @@
 # My MCP Server
 
-A Model Context Protocol (MCP) server built with FastMCP 2.14.3, featuring hello world examples of tools, resources, and prompts.
+A Model Context Protocol (MCP) server built with FastMCP 2.14.3, featuring hello world examples and security review capabilities.
 
 ## Features
 
-This MCP server includes three hello world examples:
+This MCP server includes the following modules:
 
-### 🔧 Tool: `hello_world`
+### Hello World Module
+
+#### 🔧 Tool: `hello_world`
 A simple tool that greets users by name.
 - **Parameter**: `name` (string, optional, defaults to "World")
 - **Returns**: A personalized greeting message
 
-### 📚 Resource: `hello://greeting`
+#### 📚 Resource: `hello://greeting`
 A static resource providing a greeting message.
 - **URI**: `hello://greeting`
 - **Returns**: A static hello world greeting
 
-### 💬 Prompt: `hello_prompt`
+#### 💬 Prompt: `hello_prompt`
 A prompt template for explaining topics.
 - **Parameter**: `topic` (string, optional, defaults to "MCP servers")
 - **Returns**: A formatted prompt template
+
+### Security Module
+
+#### 🔒 Prompt: `security_review`
+A comprehensive security review prompt for code changes.
+- **Parameters**: 
+  - `code_changes` (string, optional): The code changes to review (diff or full code)
+  - `language` (string, optional, defaults to "python"): Programming language of the code
+- **Returns**: A detailed security review checklist covering:
+  - Input validation & sanitization
+  - Authentication & authorization
+  - Data protection
+  - Injection vulnerabilities
+  - Cryptography
+  - Error handling & logging
+  - Dependency & supply chain security
+  - API security
+  - File handling
+  - Business logic flaws
 
 ## Installation
 
@@ -82,7 +103,13 @@ my-mcp/
 │       ├── __init__.py          # Package initialization
 │       ├── server.py             # MCP server implementation
 │       ├── hello_world/          # Hello world module directory
-│       │   └── __init__.py       # Hello world tool/resource/prompt implementations
+│       │   ├── __init__.py       # Module registration
+│       │   ├── tools.py          # Tool implementations
+│       │   ├── resources.py      # Resource implementations
+│       │   └── prompts.py        # Prompt implementations
+│       ├── security/             # Security module directory
+│       │   ├── __init__.py       # Module registration
+│       │   └── prompts.py        # Security review prompts
 │       └── py.typed              # Type checking marker
 ├── pyproject.toml                # Project configuration
 ├── .python-version               # Python version specification
@@ -191,9 +218,13 @@ You can test the server components programmatically:
 from my_mcp import mcp
 
 # The server is now configured with:
+# Hello World Module:
 # - hello_world tool
 # - hello://greeting resource  
 # - hello_prompt prompt template
+#
+# Security Module:
+# - security_review prompt
 ```
 
 ## Dependencies

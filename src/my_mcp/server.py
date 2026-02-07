@@ -3,12 +3,14 @@
 import argparse
 from fastmcp import FastMCP
 from my_mcp import hello_world
+from my_mcp import security
 
 # Create the MCP server
 mcp = FastMCP("my-mcp-server")
 
 # Register modules
 hello_world.register(mcp)
+security.register(mcp)
 
 
 def main() -> None:
